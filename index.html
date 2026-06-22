@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rupee Mortgage Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <p class="tag">Loan Planner</p>
+    <h1>Mortgage Calculator</h1>
+    <p class="subtitle">Estimate your monthly home loan payment in Indian rupees.</p>
+
+    <div class="calculator">
+      <div class="inputs">
+        <div class="input-box">
+          <label for="loanAmount">Property Price (Rs)</label>
+          <input type="number" id="loanAmount" value="5000000" min="500000" step="100000">
+          <input type="range" id="loanAmountSlider" min="500000" max="50000000" step="100000" value="5000000">
+        </div>
+
+        <div class="input-box">
+          <label for="interestRate">Interest Rate (%)</label>
+          <input type="number" id="interestRate" value="8.5" min="1" max="15" step="0.1">
+          <input type="range" id="interestRateSlider" min="1" max="15" step="0.1" value="8.5">
+        </div>
+
+        <div class="input-box">
+          <label for="loanTerm">Loan Term (Years)</label>
+          <input type="number" id="loanTerm" value="30" min="5" max="40" step="1">
+          <input type="range" id="loanTermSlider" min="5" max="40" step="1" value="30">
+        </div>
+
+        <div class="input-box">
+          <label for="downPayment">Down Payment (Rs)</label>
+          <input type="number" id="downPayment" value="1000000" min="0" max="20000000" step="100000">
+          <input type="range" id="downPaymentSlider" min="0" max="20000000" step="100000" value="1000000">
+        </div>
+
+        <button id="resetButton">Reset</button>
+      </div>
+
+      <div class="results">
+        <p class="result-label">Monthly EMI</p>
+        <div id="monthlyPayment" class="big-result">Rs 0</div>
+
+        <div class="small-results">
+          <p>Total Payment: <span id="totalPayment">Rs 0</span></p>
+          <p>Total Interest: <span id="totalInterest">Rs 0</span></p>
+          <p>Borrowed Amount: <span id="borrowedAmount">Rs 0</span></p>
+        </div>
+
+        <h3>Payment Breakdown</h3>
+        <div class="bar">
+          <div id="principalBar" class="principal"></div>
+          <div id="interestBar" class="interest"></div>
+        </div>
+
+        <div class="legend">
+          <span><b class="blue"></b> Principal</span>
+          <span><b class="orange"></b> Interest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
